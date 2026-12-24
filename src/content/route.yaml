@@ -56,7 +56,8 @@ moved:
   # 电脑端：旧稿的导入、验收、小结、防泄漏、时区并进 client-desktop 的 h2；
   # 旧“选择手机系统”落到这一页末尾的选项卡片（ChoiceCards 的 id="下一步"，不在导入的正文里）
   import-proxy: { to: client-desktop, section: "安装代理软件" }
-  check-ip: { to: client-desktop, section: "验收清单" }
+  # 2026-12-24：原“验收清单”小节删掉，旧网址落回页面顶部
+  check-ip: { to: client-desktop }
   recap: { to: client-desktop, section: "先看一眼整条链路" }
   leak-protection: { to: client-desktop, section: "防泄漏" }
   timezone: { to: client-desktop, section: "改时区" }

@@ -1,12 +1,10 @@
 ---
 import GroupInvite from '../components/GroupInvite.astro';
 import Logo from '../components/Logo.astro';
-import FeedbackShot from '../components/FeedbackShot.astro';
 import Mascot from '../components/Mascot.astro';
 import UpdateEntry from '../components/UpdateEntry.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AGENT_SKILL_PATH } from '../lib/agent-skill/index';
-import { featuredEntries, FEEDBACK_PATH } from '../lib/feedback/index';
 import { pathOf } from '../lib/route/route-map';
 import { describe, HOME_KEY } from '../lib/seo';
 import { loadSite } from '../lib/site';
@@ -29,15 +27,12 @@ import { withBase } from '../lib/with-base';
  * （含置顶公告），标题旁“查看全部 →”进 /update-log/。首屏和五章简介块不动（作者 2026-10-23 要求），
  * 排版沿用首页现有风格，不新造卡片。
  *
- * v0.16（FR-121）：五章简介和最近更新之间加一节“读者反馈”，放 feedback.yaml 里标了 featured 的截图（最多 6 张），
- * 标题旁“查看全部 →”进 /feedback/。截图按原尺寸，不放大；首屏仍然不动。
+ * 2026-12-24：首页不再展示读者反馈，/feedback/ 页和侧边栏入口保留。
  */
 const site = await loadSite();
 const chapters = site.route.data.chapters;
 // 首页的“最近更新”：和 /update-log/ 的「全部」分类排在最前的 5 条完全一致（FR-87）
 const latest = latestEntries(site.updateLog);
-// 首页的读者反馈（v0.16、FR-121）：feedback.yaml 里标了 featured 的截图，没有精选时整节不出现
-const featured = featuredEntries(site.feedback);
 
 /** 进入整体思路的文字链接不再放在首屏；下面的章节简介里也不列页面。 */
 const OVERVIEW_ID = 'overview';
@@ -104,24 +99,6 @@ function chapterEntryId(chapter: (typeof chapters)[number]): string {
         }
       </ol>
     </section>
-
-    {
-      featured.length > 0 && (
-        <section id="home-feedback" class="home-feedback" aria-labelledby="home-feedback-title" data-home-feedback>
-          <div class="home-section-head">
-            <h2 class="home-section-title" id="home-feedback-title">读者反馈</h2>
-            <a class="home-section-more" href={withBase(FEEDBACK_PATH)} data-home-feedback-more>
-              查看全部<span aria-hidden="true"> →</span>
-            </a>
-          </div>
-          <div class="home-feedback-list">
-            {featured.map((entry) => (
-              <FeedbackShot entry={entry} eager />
-            ))}
-          </div>
-        </section>
-      )
-    }
 
     <section id="home-updates" class="home-updates" aria-labelledby="home-updates-title" data-home-updates>
       <div class="home-section-head">
@@ -280,8 +257,7 @@ function chapterEntryId(chapter: (typeof chapters)[number]): string {
    * 最近更新（作者 2026-10-25）：和五章简介**同一内容宽度和同一套 5 栏栅格**，不再收窄到正文宽度——
    * 之前套了 --content-width（820px）居中，第一列的日期比“开始”那一栏往右偏了一百多像素，两块对不齐。
    */
-  .home-updates,
-  .home-feedback {
+  .home-updates {
     margin: var(--space-8) auto 0;
     padding-top: var(--space-7);
     border-top: var(--border-width) solid var(--border);
@@ -338,18 +314,6 @@ function chapterEntryId(chapter: (typeof chapters)[number]): string {
     .home-updates-list {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-  }
-
-  /*
-   * 读者反馈（v0.16、design §4.11）：精选截图按原尺寸横排，放不下就换行；顶边对齐，左缘和五章简介对齐。
-   * 截图原本就小（几百像素宽），手机上一张一行，桌面 3 张一行。
-   */
-  .home-feedback-list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-5) var(--space-6);
-    margin-top: var(--space-4);
   }
 
   .home-updates-empty {

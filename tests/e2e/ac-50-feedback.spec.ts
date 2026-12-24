@@ -4,8 +4,8 @@ import { parseDocument } from 'yaml';
 import { FEEDBACK_PATH } from '../../src/lib/feedback/index';
 import { hasSidebar, tocButton } from './toc-helpers';
 
-// AC-50（FR-118–FR-123）：读者反馈页 /feedback/ 和两处入口。首页五章简介和最近更新之间有“读者反馈”，
-// 只放 feedback.yaml 里标了 featured 的截图，“查看全部 →”进 /feedback/；独立页按书写顺序放全部截图，
+// AC-50（FR-118–FR-123）：读者反馈页 /feedback/ 和两处入口。首页 2026-12-24 起不再展示读者反馈；
+// 独立页按书写顺序放全部截图，
 // 截图有 alt、按原尺寸显示不放大；侧边栏和抽屉底部有“读者反馈”，在这一页是当前态；不进搜索，进 sitemap。
 
 const entries = parseDocument(readFileSync('src/content/feedback.yaml', 'utf8')).toJS() as {
@@ -13,20 +13,10 @@ const entries = parseDocument(readFileSync('src/content/feedback.yaml', 'utf8'))
   alt: string;
   featured?: boolean;
 }[];
-const featured = entries.filter((entry) => entry.featured === true);
-
-test('首页的读者反馈只放精选，在五章简介和最近更新之间', async ({ page }) => {
+test('首页不再展示读者反馈', async ({ page }) => {
   await page.goto('./');
-  const section = page.locator('[data-home-feedback]');
-  await expect(section.getByRole('heading', { level: 2 })).toHaveText('读者反馈');
-  const images = await section.locator('[data-feedback-shot]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-feedback-image')));
-  expect(images).toEqual(featured.map((entry) => entry.image));
-  await expect(section.locator('[data-home-feedback-more]')).toHaveAttribute('href', FEEDBACK_PATH);
-
-  // 位置：五章简介 → 读者反馈 → 最近更新
-  const order = await page.locator('main > section').evaluateAll((nodes) => nodes.map((node) => node.id || node.className));
-  expect(order.indexOf('home-chapters')).toBeLessThan(order.indexOf('home-feedback'));
-  expect(order.indexOf('home-feedback')).toBeLessThan(order.indexOf('home-updates'));
+  await expect(page.locator('[data-home-feedback]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2, name: '读者反馈' })).toHaveCount(0);
 });
 
 test('独立页按 feedback.yaml 的顺序放全部截图，每张有 alt、不放大', async ({ page }) => {
