@@ -35,7 +35,7 @@ test('当前章展开、其余折叠；当前项高亮；点章名开合不写�
 
   const current = toc.locator('a[aria-current="page"]');
   await expect(current).toHaveCount(1);
-  await expect(current).toHaveAccessibleName('搭建专属住宅代理节点');
+  await expect(current).toHaveAccessibleName('方案一');
   const style = await current.evaluate((el) => {
     const probe = (name: string) => {
       const d = document.createElement('div');

@@ -10,8 +10,8 @@ const OPTIONS = [
   { id: 'plan-2', title: '方案二' },
 ];
 const STARTS = {
-  'plan-1': { id: 'plan1', title: '方案一：搭建专属住宅代理节点' },
-  'plan-2': { id: 'plan2-residential-server', title: '方案二：配置住宅 IP 服务器' },
+  'plan-1': { id: 'plan1', title: '方案一' },
+  'plan-2': { id: 'plan2-residential-server', title: '方案二' },
 };
 
 async function render(props: Record<string, unknown> = {}) {
@@ -26,8 +26,8 @@ describe('ChoiceCards', () => {
     expect(html.indexOf('方案一')).toBeLessThan(html.indexOf('方案二'));
     expect(html).toMatch(/<a href="\/plan1\/" data-option-start>方案一<\/a>/);
     expect(html).toMatch(/<a href="\/plan2-residential-server\/" data-option-start>方案二<\/a>/);
-    expect(html).toContain('从《方案一：搭建专属住宅代理节点》开始');
-    expect(html).toContain('从《方案二：配置住宅 IP 服务器》开始');
+    expect(html).toContain('从《方案一》开始');
+    expect(html).toContain('从《方案二》开始');
   });
 
   it('路线图的默认选项标“推荐”并带 data-recommended；其他选项不标', async () => {
@@ -46,7 +46,7 @@ describe('ChoiceCards', () => {
         { id: 'iphone', title: 'iPhone / iPad' },
         { id: 'android', title: '安卓' },
       ],
-      starts: { iphone: { id: 'iphone-prepare', title: '客户端配置与环境验证：iOS 端' }, android: { id: 'android-prepare', title: '客户端配置与环境验证：安卓端' } },
+      starts: { iphone: { id: 'iphone-prepare', title: 'iOS 环境配置' }, android: { id: 'android-prepare', title: '客户端配置与环境验证：安卓端' } },
     });
     expect(html).not.toContain('推荐');
     expect(html).toContain('data-option-page="client-desktop"');

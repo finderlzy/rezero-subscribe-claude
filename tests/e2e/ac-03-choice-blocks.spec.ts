@@ -12,7 +12,7 @@ import { chooseOption, expectScriptRan, optionBlock, stepNav } from './route-hel
 // - “两个选项共用的结尾不在任何选项块里”：旧稿在两个选项后面还有一段共用的正文（“都接着注册 Gmail”），
 //   V10 的正文里没有这样的共用结尾（一章一页、分叉段各自独立），卡片直接挂在正文末尾。
 
-test('AC-03：选方案一 → 进入方案一；下一步到“客户端配置与环境验证：电脑端”；点“上一步” → 回到方案一', async ({ page }) => {
+test('AC-03：选方案一 → 进入方案一；下一步到“电脑端网络环境配置”；点“上一步” → 回到方案一', async ({ page }) => {
   await page.goto('./overview/');
   await expectScriptRan(page);
   await chooseOption(page, '方案一');
@@ -24,7 +24,7 @@ test('AC-03：选方案一 → 进入方案一；下一步到“客户端配置�
 
   await stepNav(page).getByRole('link', { name: /上一步/ }).click();
   await expect(page).toHaveURL(/\/plan1\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('方案一：搭建专属住宅代理节点');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('方案一');
 });
 
 test('回到选择页：所选的块标“已选”和 aria-current，其他块不标；“下一步”出现', async ({ page }) => {
@@ -49,7 +49,7 @@ test('回到选择页：所选的块标“已选”和 aria-current，其他块�
   await expect(optionBlock(page, '方案一')).not.toHaveAttribute('aria-current', /.*/);
   await expect(page.locator('.prose').filter({ visible: true }).locator('.option-block[aria-current]')).toHaveCount(1);
   await expect(page.getByRole('main').getByText('已选').filter({ visible: true })).toHaveCount(1);
-  await expect(stepNav(page).getByRole('link', { name: /下一步.*方案二：配置住宅 IP 服务器/ })).toHaveAttribute(
+  await expect(stepNav(page).getByRole('link', { name: /下一步.*方案二/ })).toHaveAttribute(
     'href',
     /\/plan2-residential-server\/$/,
   );
@@ -85,7 +85,7 @@ test('点选项块时先写下选择：跳转被取消也已经记下', async ({
   expect(await page.evaluate(() => localStorage.getItem('rezero-subscribe-claude:v2'))).toContain('"node-plan":"plan-1"');
   await expect(optionBlock(page, '方案一')).toHaveAttribute('aria-current', 'true');
   // 同一页里导航立即按新选择重算
-  await expect(stepNav(page).getByRole('link', { name: /下一步.*方案一：搭建专属住宅代理节点/ })).toHaveAttribute('href', /\/plan1\/$/);
+  await expect(stepNav(page).getByRole('link', { name: /下一步.*方案一/ })).toHaveAttribute('href', /\/plan1\/$/);
 });
 
 // v3（V04，design §4.2）：选项是细边框卡片，不加编号圆圈和箭头，卡片间距 12px；内边距手机 14px 16px、平板起 16px 20px

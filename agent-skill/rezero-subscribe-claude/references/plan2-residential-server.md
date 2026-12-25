@@ -1,7 +1,7 @@
 > 引导站：https://re0claude.us.ci/plan2-residential-server/
-> 本文件由 `npm run skill` 从 `docs/v3-rewrite/03-方案二：配置住宅IP服务器.md` 生成，不要手改。
+> 本文件由 `npm run skill` 从 `docs/v3-rewrite/03-方案二.md` 生成，不要手改。
 
-# 方案二：配置住宅 IP 服务器
+# 方案二
 ---
 
 如果你不想同时维护 VPS 和 ISP 两个服务商，方案二更直接：**买一台自带海外住宅 IP 的云服务器**。它的出口本身就是运营商的住宅 IP，所以不用再买 SOCKS5 代理，只要在服务器上跑一次脚本，把它变成节点。

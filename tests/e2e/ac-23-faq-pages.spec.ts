@@ -35,6 +35,6 @@ for (const { id, title } of ITEMS) {
 
 test('参考页之间的小节链接照常可用（实测页链到方案一的购买 ISP 小节）', async ({ page }) => {
   await page.goto('./ip-tests/decodo/');
-  const link = page.locator('.prose').getByRole('link', { name: /方案一：搭建专属住宅代理节点/ }).first();
+  const link = page.locator('.prose').getByRole('link', { name: /方案一/ }).first();
   await expect(link).toHaveAttribute('href', /\/plan1\/#/);
 });

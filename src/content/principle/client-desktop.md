@@ -3,7 +3,7 @@ options:
   iphone: { title: iPhone / iPad }
   android: { title: 安卓 }
 ---
-# 客户端配置与环境验证：电脑端
+# 电脑端网络环境配置
 ---
 
 节点和节点链接都准备好了。这一章把链接装进电脑的代理软件，并处理三处容易漏掉的地方：DNS、WebRTC、IPv6，最后把系统时区改到 Claude 支持的地区。

@@ -45,7 +45,7 @@ test('首页是 WebSite，正文页是 Article 加面包屑', async ({ page }) =
   expect(crumbs.itemListElement.map((item: { name: string }) => item.name)).toEqual([
     'Re:从零开始订阅 claude',
     '准备节点和住宅 IP',
-    '方案一：搭建专属住宅代理节点',
+    '方案一',
   ]);
   // 最后一层就是这一页自己的地址，不是别的页
   expect(crumbs.itemListElement.at(-1).item).toMatch(/\/plan1\/$/);

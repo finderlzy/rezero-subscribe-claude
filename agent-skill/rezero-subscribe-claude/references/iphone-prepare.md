@@ -1,7 +1,7 @@
 > 引导站：https://re0claude.us.ci/iphone-prepare/
-> 本文件由 `npm run skill` 从 `docs/v3-rewrite/05-客户端配置与环境验证-iOS端.md` 生成，不要手改。
+> 本文件由 `npm run skill` 从 `docs/v3-rewrite/05-iOS环境配置与注册账号.md` 生成，不要手改。
 
-# 客户端配置与环境验证：iOS 端
+# iOS 环境配置
 ---
 
 iPhone 和 iPad 上的代理比电脑简单一些。iOS 的代理软件以 **VPN** 的方式工作，打开之后整台手机的流量都要先经过它，所有 App 都逃不掉，相当于系统自带 Tun 模式。这一章要完成三件事：下载代理软件、导入节点、把手机环境调到和节点一致。
@@ -33,7 +33,6 @@ iPhone 和 iPad 上的代理比电脑简单一些。iOS 的代理软件以 **VPN
 
 付款方式选 **EPS**，Bank 选 **Bank Austria**，不用填卡号。账单地址的 PLZ 填 `1010`，其他写着 Erforderlich 的必填项随便填，最后点右上角的 ✓ 保存。
 
-**视频 05-1：把 App Store 换到奥地利**
 
 换好之后，在 App Store 搜索 **V2Box**，下载安装。V2Box 免费，带一点广告。下完可以把地区改回中国大陆，已经下载的 App 不受影响；以后更新 V2Box 时，可能需要再切回外区。
 

@@ -18,11 +18,11 @@ metadata:
 | --- | --- | --- | --- | --- | --- |
 | 开始 | `preface` | 前言 | `references/preface.md` | https://re0claude.us.ci/preface/ | — |
 | 准备节点和住宅 IP | `overview` | 整体思路与方案选型 | `references/overview.md` | https://re0claude.us.ci/overview/ | 选择页：分叉点 `node-plan`，选项 `plan-1`（方案一） / `plan-2`（方案二），推荐 `plan-2` |
-| 准备节点和住宅 IP | `plan1` | 方案一：搭建专属住宅代理节点 | `references/plan1.md` | https://re0claude.us.ci/plan1/ | 分叉点 `node-plan` 选 `plan-1`（方案一）时走 |
-| 准备节点和住宅 IP | `plan2-residential-server` | 方案二：配置住宅 IP 服务器 | `references/plan2-residential-server.md` | https://re0claude.us.ci/plan2-residential-server/ | 分叉点 `node-plan` 选 `plan-2`（方案二）时走 |
-| 客户端配置与订阅 | `client-desktop` | 客户端配置与环境验证：电脑端 | `references/client-desktop.md` | https://re0claude.us.ci/client-desktop/ | 选择页：分叉点 `phone`，选项 `iphone`（iPhone / iPad） / `android`（安卓） |
-| 客户端配置与订阅 | `iphone-prepare` | 客户端配置与环境验证：iOS 端 | `references/iphone-prepare.md` | https://re0claude.us.ci/iphone-prepare/ | 分叉点 `phone` 选 `iphone`（iPhone / iPad）时走 |
-| 客户端配置与订阅 | `iphone-subscription` | 账号注册与订阅全流程：iOS 端 | `references/iphone-subscription.md` | https://re0claude.us.ci/iphone-subscription/ | 分叉点 `phone` 选 `iphone`（iPhone / iPad）时走 |
+| 准备节点和住宅 IP | `plan1` | 方案一 | `references/plan1.md` | https://re0claude.us.ci/plan1/ | 分叉点 `node-plan` 选 `plan-1`（方案一）时走 |
+| 准备节点和住宅 IP | `plan2-residential-server` | 方案二 | `references/plan2-residential-server.md` | https://re0claude.us.ci/plan2-residential-server/ | 分叉点 `node-plan` 选 `plan-2`（方案二）时走 |
+| 客户端配置与订阅 | `client-desktop` | 电脑端网络环境配置 | `references/client-desktop.md` | https://re0claude.us.ci/client-desktop/ | 选择页：分叉点 `phone`，选项 `iphone`（iPhone / iPad） / `android`（安卓） |
+| 客户端配置与订阅 | `iphone-prepare` | iOS 环境配置 | `references/iphone-prepare.md` | https://re0claude.us.ci/iphone-prepare/ | 分叉点 `phone` 选 `iphone`（iPhone / iPad）时走 |
+| 客户端配置与订阅 | `iphone-subscription` | iOS 账号注册与订阅 | `references/iphone-subscription.md` | https://re0claude.us.ci/iphone-subscription/ | 分叉点 `phone` 选 `iphone`（iPhone / iPad）时走 |
 | 客户端配置与订阅 | `android-prepare` | 客户端配置与环境验证：安卓端 | `references/android-prepare.md` | https://re0claude.us.ci/android-prepare/ | 分叉点 `phone` 选 `android`（安卓）时走 |
 | 客户端配置与订阅 | `android-subscription` | 账号注册与订阅全流程：安卓端 | `references/android-subscription.md` | https://re0claude.us.ci/android-subscription/ | 分叉点 `phone` 选 `android`（安卓）时走 |
 | 日常维护 | `maintenance` | 日常维护、风控与常见问题 | `references/maintenance.md` | https://re0claude.us.ci/maintenance/ | — |

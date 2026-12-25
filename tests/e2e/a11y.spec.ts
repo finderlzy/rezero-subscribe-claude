@@ -41,7 +41,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 // 从前言沿“下一步”到两个选择页：先经有默认选项的“整体思路与方案选型”到方案二，再到没有默认选项的
-// “客户端配置与环境验证：电脑端”，从选项卡片进入 iOS 分支的第一步。
+// “电脑端网络环境配置”，从选项卡片进入 iOS 分支的第一步。
 const FIRST_STEPS = ['/preface/', '/overview/', '/plan2-residential-server/', '/client-desktop/'];
 const AFTER_CHOICE = '/iphone-prepare/';
 

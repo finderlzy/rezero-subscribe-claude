@@ -64,7 +64,7 @@ test.describe('AC-36：排序、置顶和页面链接', () => {
     expect(target, '初始数据里应有一条挂到 /plan1/ 的更新').toBeTruthy();
     await page.locator(`[data-update-panel="all"] [data-update-entry] .update-title a[href="/plan1/"]`).first().click();
     await expect(page).toHaveURL(/\/plan1\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('方案一：搭建专属住宅代理节点');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('方案一');
   });
 });
 

@@ -68,7 +68,7 @@ test('从实测合集的表格进入一篇实测：页脚回到实测合集', as
 // 步骤页没有链到参考页的正文链接（V10），这里直接带 ?from= 打开，核对返回块本身
 for (const { path, href, title } of [
   { path: './ip-tests/?from=maintenance', href: /\/maintenance\/$/, title: '日常维护、风控与常见问题' },
-  { path: './ip-tests/voyracloud/?from=client-desktop', href: /\/client-desktop\/$/, title: '客户端配置与环境验证：电脑端' },
+  { path: './ip-tests/voyracloud/?from=client-desktop', href: /\/client-desktop\/$/, title: '电脑端网络环境配置' },
 ]) {
   test(`直接带 ?from= 打开 ${path}：有两块“返回刚才的步骤”`, async ({ page }) => {
     await page.goto(path);

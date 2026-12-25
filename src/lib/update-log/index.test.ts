@@ -199,8 +199,8 @@ describe('分类分组和首页 5 条（FR-82、FR-87）', () => {
 
 describe('条目挂到页面（FR-83、FR-86）', () => {
   const titles = new Map([
-    ['plan1', '方案一：搭建专属住宅代理节点'],
-    ['client-desktop', '客户端配置与环境验证：电脑端'],
+    ['plan1', '方案一'],
+    ['client-desktop', '电脑端网络环境配置'],
   ]);
 
   it('page 解析成页面标题；没写 page 的条目原样通过', () => {
@@ -209,7 +209,7 @@ describe('条目挂到页面（FR-83、FR-86）', () => {
       titles,
     );
     expect(problems).toEqual([]);
-    expect(resolved[0]!.pageTitle).toBe('方案一：搭建专属住宅代理节点');
+    expect(resolved[0]!.pageTitle).toBe('方案一');
     expect(resolved[1]!.pageTitle).toBeUndefined();
   });
 

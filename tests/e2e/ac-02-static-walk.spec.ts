@@ -91,7 +91,7 @@ test('关掉 JS：两个选择页的选项卡片都是构建时写好的链接�
   await expect(card(page, 'plan-2').locator('.option-tag')).toHaveText('推荐');
   await expect(card(page, 'plan-1').locator('.option-tag')).toHaveCount(0);
   // 没有 JS 时导航按默认的方案二算
-  await expect(page.getByRole('navigation', { name: '上一步和下一步' }).getByRole('link', { name: /下一步.*方案二：配置住宅 IP 服务器/ })).toHaveAttribute(
+  await expect(page.getByRole('navigation', { name: '上一步和下一步' }).getByRole('link', { name: /下一步.*方案二/ })).toHaveAttribute(
     'href',
     /\/plan2-residential-server\/$/,
   );

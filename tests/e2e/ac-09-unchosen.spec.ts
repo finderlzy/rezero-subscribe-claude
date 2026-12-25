@@ -5,19 +5,19 @@ import { chooseOption, expectScriptRan, stepLabel, stepNav, stepNo } from './rou
 // 节点方案没选时按方案二走（分叉后的第一页 client-desktop 的上一步是方案二）；手机系统没选时，手机分支的汇合点
 // “日常维护”的上一步是分叉点 client-desktop（V10：分叉段的汇合点是下一章的第一页），选择页没选时没有“下一步”。
 // 选择页都没有“默认”字样。每个用例都等页面脚本跑完：脚本按空的本机选择重算，结果要和构建时写好的一致。
-test('客户端配置与环境验证：电脑端：上一步是默认的方案二', async ({ page }) => {
+test('电脑端网络环境配置：上一步是默认的方案二', async ({ page }) => {
   await page.goto('./client-desktop/');
   await expectScriptRan(page);
-  await expect(stepNav(page).getByRole('link', { name: /上一步.*方案二：配置住宅 IP 服务器/ })).toHaveAttribute(
+  await expect(stepNav(page).getByRole('link', { name: /上一步.*方案二/ })).toHaveAttribute(
     'href',
     /\/plan2-residential-server\/$/,
   );
 });
 
-test('日常维护：没选手机时上一步是分叉点“客户端配置与环境验证：电脑端”', async ({ page }) => {
+test('日常维护：没选手机时上一步是分叉点“电脑端网络环境配置”', async ({ page }) => {
   await page.goto('./maintenance/');
   await expectScriptRan(page);
-  await expect(stepNav(page).getByRole('link', { name: /上一步.*客户端配置与环境验证：电脑端/ })).toHaveAttribute(
+  await expect(stepNav(page).getByRole('link', { name: /上一步.*电脑端网络环境配置/ })).toHaveAttribute(
     'href',
     /\/client-desktop\/$/,
   );
@@ -43,7 +43,7 @@ test('选择方案没选时下一步是方案二、不标“已选”；选择�
     await expectScriptRan(page);
     await expect(stepNav(page).getByRole('link', { name: /上一步/ })).toBeVisible();
     if (choose === 'overview') {
-      await expect(stepNav(page).getByRole('link', { name: /下一步.*方案二：配置住宅 IP 服务器/ })).toHaveAttribute(
+      await expect(stepNav(page).getByRole('link', { name: /下一步.*方案二/ })).toHaveAttribute(
         'href',
         /\/plan2-residential-server\/$/,
       );
@@ -71,7 +71,7 @@ test('收到 reader-choices-changed 后按新选择重算导航', async ({ page 
     document.dispatchEvent(new Event('reader-choices-changed'));
   });
   await expect(prev).toHaveAttribute('href', /\/plan1\/$/);
-  await expect(prev).toContainText('方案一：搭建专属住宅代理节点');
+  await expect(prev).toContainText('方案一');
 });
 
 // FR-12：选过之后，选择页的“下一步”是所选选项的第一页；汇合点的上一步是所选分支的最后一步（FR-13）。
@@ -82,14 +82,14 @@ test('进入方案一后，选择页出现“下一步”，汇合点的上一�
 
   await page.goto('./overview/');
   await expectScriptRan(page);
-  await expect(stepNav(page).getByRole('link', { name: /下一步.*方案一：搭建专属住宅代理节点/ })).toHaveAttribute(
+  await expect(stepNav(page).getByRole('link', { name: /下一步.*方案一/ })).toHaveAttribute(
     'href',
     /\/plan1\/$/,
   );
 
   await page.goto('./client-desktop/');
   await expectScriptRan(page);
-  await expect(stepNav(page).getByRole('link', { name: /上一步.*方案一：搭建专属住宅代理节点/ })).toHaveAttribute(
+  await expect(stepNav(page).getByRole('link', { name: /上一步.*方案一/ })).toHaveAttribute(
     'href',
     /\/plan1\/$/,
   );

@@ -30,8 +30,8 @@
 下面这条线就是全文的顺序。每一步都在做同一件事：减少一处会露出“我在国内”的地方。
 
 1. [清理旧账号和配置](https://re0claude.us.ci/overview/#清理旧账号和配置)
-2. [选择方案](https://re0claude.us.ci/overview/#方案一和方案二)，准备节点和住宅 IP
-3. 导入代理软件，测 IP 质量，防泄漏，改时区（[客户端配置与环境验证：电脑端](https://re0claude.us.ci/client-desktop/)）
+2. [选择方案](https://re0claude.us.ci/overview/#方案一和方案二)，准备节点
+3. 导入代理软件，测 IP 质量，防泄漏，改时区（[电脑端网络环境配置](https://re0claude.us.ci/client-desktop/)）
 4. 配置手机，注册 Gmail，登录 Chrome，先用两天，修改 Google 账号地区，注册 Claude
 5. 订阅（iPhone 走 [iOS 端](https://re0claude.us.ci/iphone-subscription/)，安卓走 [安卓端](https://re0claude.us.ci/android-subscription/)）
 6. [日常维护与常见问题](https://re0claude.us.ci/maintenance/)
@@ -92,7 +92,7 @@ Claude 官方服务器
 | 主要优点 | VPS 可以随时换，只要住宅 IP 不变；成本和流量可以分开控制 | 结构简单，一台机器搞定，少维护一个代理环节 |
 | 主要缺点 | 多一层转发，多一个服务商；分流规则和故障点也更多 | 纯住宅服务器单价更高，机器配置通常比较基础 |
 | 适合谁 | 愿意折腾服务器、想自己控制每一层的人 | 想省事、希望一台机器解决的人 |
-| 对应章节 | [方案一：搭建专属住宅代理节点](https://re0claude.us.ci/plan1/) | [方案二：配置住宅 IP 服务器](https://re0claude.us.ci/plan2-residential-server/) |
+| 对应章节 | [方案一](https://re0claude.us.ci/plan1/) | [方案二](https://re0claude.us.ci/plan2-residential-server/) |
 
 ### 为什么不推荐直接买住宅节点
 
@@ -110,7 +110,7 @@ Claude 官方服务器
 - 愿意折腾，想自己控制服务器和住宅出口：去 [方案一](https://re0claude.us.ci/plan1/)。
 - 想省事，直接买一台自带住宅 IP 的服务器：去 [方案二](https://re0claude.us.ci/plan2-residential-server/)。
 
-不管选哪个，最后都要回到电脑上导入代理软件、测 IP、防泄漏、改时区。那部分在 [客户端配置与环境验证：电脑端](https://re0claude.us.ci/client-desktop/)。
+不管选哪个，最后都要回到电脑上导入代理软件、测 IP、防泄漏、改时区。那部分在 [电脑端网络环境配置](https://re0claude.us.ci/client-desktop/)。
 
 ## 常见问题
 

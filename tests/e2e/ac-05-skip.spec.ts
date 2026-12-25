@@ -30,7 +30,7 @@ test('方案一里没有“跳过”按钮：“打开面板（可选）”是�
   await expect(toc.getByText('可跳过')).toHaveCount(0);
 
   // 常规翻页照旧：方案一的下一步是客户端配置（不再有中间的可跳过页）
-  await expect(stepNav(page).getByRole('link', { name: /下一步.*客户端配置与环境验证：电脑端/ })).toHaveAttribute(
+  await expect(stepNav(page).getByRole('link', { name: /下一步.*电脑端网络环境配置/ })).toHaveAttribute(
     'href',
     /\/client-desktop\/$/,
   );

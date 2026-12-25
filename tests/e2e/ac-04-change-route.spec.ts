@@ -24,7 +24,7 @@ test('目录同时列出方案一和方案二，只展开当前方案；展开�
   // 当前项、小节列表都只在方案一下面
   const current = toc.locator('a[aria-current="page"]');
   await expect(current).toHaveCount(1);
-  await expect(current).toHaveText('搭建专属住宅代理节点');
+  await expect(current).toHaveText('方案一');
   await expect(plan1.locator('.toc-sections a')).toHaveText([
     '购买海外 VPS',
     '购买静态住宅 ISP 代理',
@@ -38,7 +38,7 @@ test('目录同时列出方案一和方案二，只展开当前方案；展开�
   await plan2.locator('summary.toc-route-label').click();
   await expect(plan2).toHaveAttribute('open', '');
   await expect(page).toHaveURL(/\/plan1\/$/);
-  await plan2.getByRole('link', { name: '配置住宅 IP 服务器' }).click();
+  await plan2.getByRole('link', { name: '方案二' }).click();
   await expect(page).toHaveURL(/\/plan2-residential-server\/$/);
 
   const nextToc = await openToc(page);
@@ -46,7 +46,7 @@ test('目录同时列出方案一和方案二，只展开当前方案；展开�
   const nextPlan2 = nextToc.locator('[data-toc-option="plan-2"]');
   await expect(nextPlan1).not.toHaveAttribute('open', /.*/);
   await expect(nextPlan2).toHaveAttribute('open', '');
-  await expect(nextToc.locator('a[aria-current="page"]')).toHaveText('配置住宅 IP 服务器');
+  await expect(nextToc.locator('a[aria-current="page"]')).toHaveText('方案二');
   await expect(nextPlan2.locator('.toc-sections a')).toHaveText([
     '购买住宅服务器',
     '先测服务器 IP',
@@ -57,7 +57,7 @@ test('目录同时列出方案一和方案二，只展开当前方案；展开�
   ]);
 
   // 走完方案二：下一步是下一章的第一页，不经过方案一
-  await expect(page.getByRole('navigation', { name: '上一步和下一步' }).getByRole('link', { name: /下一步.*客户端配置与环境验证：电脑端/ })).toHaveAttribute(
+  await expect(page.getByRole('navigation', { name: '上一步和下一步' }).getByRole('link', { name: /下一步.*电脑端网络环境配置/ })).toHaveAttribute(
     'href',
     /\/client-desktop\/$/,
   );
@@ -74,7 +74,7 @@ test('目录同时列出 iPhone 和安卓，只展开当前选项；进入安卓
   await expect(android.locator('summary.toc-route-label')).toContainText('安卓');
   await expect(iphone).toHaveAttribute('open', '');
   await expect(android).not.toHaveAttribute('open', /.*/);
-  await expect(toc.locator('a[aria-current="page"]')).toHaveText('客户端配置与环境验证：iOS 端');
+  await expect(toc.locator('a[aria-current="page"]')).toHaveText('iOS 环境配置');
 
   await android.locator('summary.toc-route-label').click();
   await expect(android).toHaveAttribute('open', '');

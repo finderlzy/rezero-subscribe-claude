@@ -571,19 +571,10 @@ test('内容组件：代码、提示块、表格、截图、作者待补和 QQ �
   expect(compact.leadColor).toBe(await tokenColor(page, '--text-muted'));
 });
 
-// 作者新稿的验收清单用了 GFM 任务列表（`- [ ]`）。方框本身就是标记，不能再带列表圆点；
-// 方框对读屏隐藏，由 rehype-task-list-checkboxes 加 aria-hidden（a11y.spec 的 axe 扫描覆盖）。
-test('验收清单：任务列表没有多余的圆点，方框和条目文字排在一起', async ({ page }) => {
+// 作者新稿的验收清单用了 GFM 任务列表（`- [ ]`）。2026-12-24 作者更新正文时删掉了这一节，
+// 这里留一条反向断言：正文里不再出现任务列表，也没有残留的空方框。
+test('验收清单已删掉：正文里没有任务列表', async ({ page }) => {
   await page.goto('./client-desktop/');
-  const item = page.locator('.prose li.task-list-item').first();
-  await expect(item).toBeVisible();
-  const style = await item.evaluate((el) => ({
-    listStyle: getComputedStyle(el).listStyleType,
-    box: el.querySelector('input[type="checkbox"]')!.getBoundingClientRect().width,
-    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  }));
-  expect(style.listStyle).toBe('none');
-  expect(style.box).toBeGreaterThan(0);
-  // 360 宽下不能因为清单把页面撑出横向滚动
-  if (page.viewportSize()!.width === 360) expect(style.overflow).toBeLessThanOrEqual(0);
+  await expect(page.locator('.prose li.task-list-item')).toHaveCount(0);
+  await expect(page.locator('.prose input[type="checkbox"]')).toHaveCount(0);
 });

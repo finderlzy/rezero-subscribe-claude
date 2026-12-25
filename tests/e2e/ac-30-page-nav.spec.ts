@@ -20,7 +20,7 @@ test('AC-30：方案一末尾是文字链接翻页，没有黑色主按钮，也
 
   const nav = stepNav(page);
   const prev = nav.getByRole('link', { name: /上一步.*整体思路与方案选型/ });
-  const next = nav.getByRole('link', { name: /下一步.*客户端配置与环境验证：电脑端/ });
+  const next = nav.getByRole('link', { name: /下一步.*电脑端网络环境配置/ });
   await expect(prev).toHaveAttribute('href', /\/overview\/$/);
   await expect(next).toHaveAttribute('href', /\/client-desktop\/$/);
 
@@ -30,7 +30,7 @@ test('AC-30：方案一末尾是文字链接翻页，没有黑色主按钮，也
   await expect(next.locator('.step-nav-dir')).toContainText('下一步');
   await expect(next.locator('.step-nav-dir')).toContainText('→');
   await expect(prev.locator('.step-nav-title')).toHaveText('整体思路与方案选型');
-  await expect(next.locator('.step-nav-title')).toHaveText('客户端配置与环境验证：电脑端');
+  await expect(next.locator('.step-nav-title')).toHaveText('电脑端网络环境配置');
 
   // 不是主按钮：没有 .button，链接底色透明，标题是 --accent 的 600 文字
   await expect(page.locator('.step-nav .button')).toHaveCount(0);
@@ -65,7 +65,7 @@ test('AC-30：方案一末尾是文字链接翻页，没有黑色主按钮，也
 
   await next.click();
   await expect(page).toHaveURL(/\/client-desktop\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('客户端配置与环境验证：电脑端');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('电脑端网络环境配置');
 });
 
 test('360：两个翻页链接的可点区域都 ≥44px，翻页在正文流里、不吸底', async ({ page }) => {
@@ -75,7 +75,7 @@ test('360：两个翻页链接的可点区域都 ≥44px，翻页在正文流里
   const nav = stepNav(page);
   const targets = [
     nav.getByRole('link', { name: /上一步.*整体思路与方案选型/ }),
-    nav.getByRole('link', { name: /下一步.*客户端配置与环境验证：电脑端/ }),
+    nav.getByRole('link', { name: /下一步.*电脑端网络环境配置/ }),
   ];
   for (const target of targets) {
     const box = (await target.boundingBox())!;

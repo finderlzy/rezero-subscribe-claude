@@ -96,8 +96,8 @@ describe('AC-33 按分叉点选择分流和多段旧网址（实施计划 §3.1�
   test('按选择分流的跳转页：正文、meta refresh 和 canonical 用兜底去向，各选项的去向写在 head 的 JSON 里', () => {
     const html = readFileSync(join(dist(), 'old-register-gmail/index.html'), 'utf8');
 
-    expect(html).toContain('这一页已经并入《客户端配置与环境验证：电脑端》');
-    expect(html).toContain('<a href="/client-desktop/">打开《客户端配置与环境验证：电脑端》→</a>');
+    expect(html).toContain('这一页已经并入《电脑端网络环境配置》');
+    expect(html).toContain('<a href="/client-desktop/">打开《电脑端网络环境配置》→</a>');
     expect(html).toContain('<meta http-equiv="refresh" content="5; url=/client-desktop/">');
     expect(html).toContain('<link rel="canonical" href="https://example.test/client-desktop/">');
     expect(html).toContain('type="application/json" id="moved-data"');

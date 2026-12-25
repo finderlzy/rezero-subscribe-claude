@@ -45,25 +45,25 @@ describe('readTitle / splitFrontmatter', () => {
 
 describe('convertRelativeLinks', () => {
   const titles = new Map([
-    ['02-方案一', '方案一：搭建专属住宅代理节点'],
+    ['02-方案一', '方案一'],
     ['03-方案二', '方案二：配置住宅IP服务器'],
   ]);
 
   it('相对 Markdown 链接换成双链：文字与标题相同时省略 |，不同时保留文字', () => {
     const body = '看 [方案一](02-方案一.md)，还有 [更省事的做法](03-方案二.md)。\n';
     expect(convertRelativeLinks(body, titles)).toBe(
-      '看 [[方案一：搭建专属住宅代理节点|方案一]]，还有 [[方案二：配置住宅IP服务器|更省事的做法]]。\n',
+      '看 [[方案一]]，还有 [[方案二：配置住宅IP服务器|更省事的做法]]。\n',
     );
-    const same = '[方案一：搭建专属住宅代理节点](02-方案一.md)\n';
-    expect(convertRelativeLinks(same, titles)).toBe('[[方案一：搭建专属住宅代理节点]]\n');
+    const same = '[方案一](02-方案一.md)\n';
+    expect(convertRelativeLinks(same, titles)).toBe('[[方案一]]\n');
   });
 
   it('保留 #小节；表格行里的 | 写成 \\|（否则会切开单元格）', () => {
     expect(convertRelativeLinks('[去这里](02-方案一.md#第二步：购买)', titles)).toBe(
-      '[[方案一：搭建专属住宅代理节点#第二步：购买|去这里]]',
+      '[[方案一#第二步：购买|去这里]]',
     );
     expect(convertRelativeLinks('| 章节 | [方案一](02-方案一.md) |', titles)).toBe(
-      '| 章节 | [[方案一：搭建专属住宅代理节点\\|方案一]] |',
+      '| 章节 | [[方案一]] |',
     );
   });
 
@@ -131,7 +131,7 @@ describe('importRewrite', () => {
   });
 
   it('新页面、多出的页面只报告，不建文件也不删文件', () => {
-    write('docs/v3-rewrite/02-方案一.md', '# 方案一：搭建专属住宅代理节点\n');
+    write('docs/v3-rewrite/02-方案一.md', '# 方案一\n');
     write('src/content/principle/gone.md', '# 已删除\n');
     const report = run();
     expect(report.newPages).toEqual(['docs/v3-rewrite/02-方案一.md']);

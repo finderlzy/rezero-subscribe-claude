@@ -1,7 +1,7 @@
 > 引导站：https://re0claude.us.ci/client-desktop/
-> 本文件由 `npm run skill` 从 `docs/v3-rewrite/04-客户端配置与环境验证-电脑端.md` 生成，不要手改。
+> 本文件由 `npm run skill` 从 `docs/v3-rewrite/04-电脑端网络环境配置.md` 生成，不要手改。
 
-# 客户端配置与环境验证：电脑端
+# 电脑端网络环境配置
 ---
 
 节点和节点链接都准备好了。这一章把链接装进电脑的代理软件，并处理三处容易漏掉的地方：DNS、WebRTC、IPv6，最后把系统时区改到 Claude 支持的地区。
