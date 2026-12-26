@@ -9,7 +9,7 @@
 **教程内容不写在这里。** 答法、命令原文、检查标准都在参考文件里：
 
 - 方案一：`references/plan1.md`（重点看「购买静态住宅 ISP 代理」「SSH 连接服务器」「运行一键脚本」「端口和防火墙」「打开面板」）
-- 方案二：`references/plan2-residential-server.md`（重点看「先测服务器 IP」「SSH 连接服务器」「运行一键脚本」「打开面板」）
+- 方案二：`references/plan2-residential-server.md`（重点看「先测服务器 IP」「SSH连上服务器运行脚本」「打开面板」）
 
 每一步开始前先读对应参考文件，不凭记忆讲。
 
@@ -146,7 +146,7 @@ rssh root@203.0.113.10 "cat /etc/os-release; ls -d /etc/x-ui 2>/dev/null; cat /e
 3. 「住宅代理 IP」——方案二直接回车跳过；方案一填参考文件表格里的 ISP 地址。
 4. 住宅代理端口、用户名、密码——**只有第 3 项非空才问**，依次填参考文件里读者记下的值。
 
-具体每个方案填什么，照着 `references/plan1.md` 或 `references/plan2-residential-server.md` 的「运行一键脚本」表格抄，不要自己编。
+具体每个方案填什么：方案一看 `references/plan1.md` 的「运行一键脚本」表格；方案二看 `references/plan2-residential-server.md` 的「SSH连上服务器运行脚本」，相关问题直接回车跳过住宅代理，不要自己编。
 
 ### 答案文件
 

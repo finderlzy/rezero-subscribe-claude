@@ -50,8 +50,7 @@ test('目录同时列出方案一和方案二，只展开当前方案；展开�
   await expect(nextPlan2.locator('.toc-sections a')).toHaveText([
     '购买住宅服务器',
     '先测服务器 IP',
-    'SSH 连接服务器',
-    '运行一键脚本',
+    'SSH连上服务器运行脚本',
     '打开面板（可选）',
     '常见问题',
   ]);

@@ -1,5 +1,28 @@
 # 交付记录
 
+## 2026-12-26 方案二购买与 SSH 步骤改写（内容更新）
+
+作者改了 `docs/v3-rewrite/03-方案二.md`：方案二补上购买住宅服务器的图文流程，SSH 连接和运行脚本合并为按步骤的图文说明，删掉「住宅服务器也可能是机房 IP」小节。新引用的 14 张截图逐张核对并打码后入库。
+
+### 做了什么
+
+- **内容**：`node scripts/import-rewrite.mjs` 导入 `src/content/principle/plan2-residential-server.md`；正文示例 IP 换成文档示例地址 `203.0.113.10`。
+- **截图打码**：含真实服务器 IP、登录 IP、vless 节点链接、面板访问路径与用户名密码的 9 张图先打码再放 `src/assets/screenshots/`：IP 替换为文档示例地址，节点链接与面板凭据替换为占位文字。浏览器页面类截图（商家主页、购买页、订单页）逐张核对，无 IP、节点链接或密码。
+- **订阅 Skill**：`npm run skill` 重新生成；手写源 `agent-skill/source/references/agent-ssh.md` 里对小节名的引用同步到新标题。
+- **测试**：`tests/e2e/ac-04-change-route.spec.ts` 的方案二侧边栏小节列表更新为新标题。
+- **更新日志**：`src/content/update-log.yaml` 新增一条内容更新「方案二补上买服务器和 SSH 的图文步骤」。
+
+### 回归与构建
+
+| 检查 | 命令 | 结果 |
+| --- | --- | --- |
+| 类型、单元、构建级、构建 | `npm run check` | 通过（astro check、单元测试、构建级用例、Astro 构建 68 页） |
+| e2e | `npm run test:e2e` | 通过：1076 通过、26 跳过、0 失败（360、768、1280 + `/sub/` 子路径） |
+
+### 上线
+
+- 待推送 `main` 后由 GitHub Pages 的 `deploy.yml` 构建发布。
+
 ## 2026-11-08 各章补上「常见问题」（3.4.0，v3.4）
 
 作者 2026-11-06 发来群聊问题统计和问答素材（2026-10-19 ~ 11-06，两个正式群，52 个问题点），要求在站点上做个汇总。第一版方案是新建独立的「群聊问答」页，作者改为并进各章的「常见问题」，于是按正文处理：改 `docs/v3-rewrite/`，导入，重跑 Skill。需求 [requirements.md](requirements.md) v0.17（FR-126–FR-129、AC-51），同日追加的删机器人并进 v0.18。

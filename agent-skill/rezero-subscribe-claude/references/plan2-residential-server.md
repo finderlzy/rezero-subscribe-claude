@@ -37,34 +37,27 @@ IP 不只是一个地址，它还能看出两件事：
 
 在本章推荐的几家里选一家，买一台 Debian 12、1 核 CPU、1 GB 内存、带“住宅 / ISP”标签的服务器，记下**服务器 IP**、**SSH 端口**（大部分是 22，有些商家会给一个随机高位端口）和 **root 密码**。
 
-
 下面几家是我自己买过，或者身边有人用过的；链接都是推广链接，介意的话直接搜商家名字。
 
 - [丽萨主机](https://lisahost.com/aff.php?aff=15037)：这一家的产品页面虽然不好看，但质量还不错而且线路针对国内优化过。我买过一台“美国 9929 双 ISP 住宅 IP”的 VPS，测出来是 ISP 类型，Scamalytics 5 分。这一家48小时内都可以退款。
 - [VoyraCloud](https://www.voyracloud.com/?ref_code=HYEWZ46M)：我在这家第一台开出的是机房 IP，后来买的一台是 ISP 类型。由于这一家的客服喜欢装死不回复（2026-12-24），所以我放在第二位了，优先考虑上面那一家吧。已经买到不错的住宅服务器的朋友可以不换，继续使用，到时候直接续费就可以了。
 
-按下面的标准选：
+下面是买的丽萨主机的过程。
 
-| 配置项 | 推荐选择 | 说明 |
-| --- | --- | --- |
-| 操作系统 | **Debian 12** | 不要选 Ubuntu，原因和方案一相同。 |
-| 硬件配置 | 1 核 CPU、1 GB 内存 | 个人订阅够用。 |
-| 流量 | 每月几百 GB | 文字和代码交互消耗很少。 |
-| IP 属性 | 双 ISP / 原生住宅 | 下单时确认套餐带“住宅 / ISP”标签。 |
+前往[丽萨主机](https://lisahost.com/aff.php?aff=15037)注册账号并登录，邮箱随便填一个能用的就行，没有要求。
+看图：https://re0claude.us.ci/plan2-residential-server/#购买住宅服务器
 
-系统还是只选 Debian。商家最高只给 Debian 11 的话，脚本会先升级到 Debian 12，多等 5～15 分钟。
+登录之后，点击左侧菜单栏的产品服务，然后点击中间的「购买产品」，前往产品购买页。
+看图：https://re0claude.us.ci/plan2-residential-server/#购买住宅服务器
 
-### 住宅服务器也可能是机房 IP
+这一家的产品页面丑是丑了点，但是线路针对国内有优化、客服回复速度较快以及48小时内都可以退货，所以我就推荐这家了。这些产品其实都大差不差，挑名字里有「**双ISP家宽住宅美国原生IP**」就可以了。
+看图：https://re0claude.us.ci/plan2-residential-server/#购买住宅服务器
 
-> 引导站小节：https://re0claude.us.ci/plan2-residential-server/#住宅服务器也可能是机房-ip
+进入到付款页面，首先要修改一下操作系统，改为「debian12」，然后就可以点击右边的「继续」去付款了。已经装成别的系统的，在商家后台把系统重装成 Debian 12；商家最高只有 Debian 11 的，选 Debian 11 也行，脚本会自动先升级到 Debian 12。
+看图：https://re0claude.us.ci/plan2-residential-server/#购买住宅服务器
 
-这是方案二最需要注意的地方：商家说是“住宅服务器”，分到你手上的不一定真是住宅 IP。
-
-我第一次买的 VoyraCloud 美国住宅服务器，测出来 ipinfo.io 显示 ASN 属于 Bunny Communications，类型是 **Hosting（机房）**，Privacy 为 `true`，Scamalytics 16 分。分数不算高，但它不是住宅 IP。
-
-这只是我一次购买的结果，不代表每家、每次都会这样。我后来又在 VoyraCloud 买了一台，测出来是 ISP 类型，Scamalytics 3 分。所以买完之后第一件事是测 IP；如果开出的是机房 IP，找商家换一台，或者退款。
-
-后来很多读者反馈，洛杉矶的住宅服务器有时候质量很差，所以我另外测了一台**华盛顿**的。ipinfo 是 ISP 类型、Privacy 为 false，IPPure 认成原生住宅 IP，Scamalytics 0 分，现在用的就是这一台。三台的完整数据在[实测：VoyraCloud 住宅服务器](https://re0claude.us.ci/ip-tests/voyracloud/)里。不过你拿到的 IP 和我的一定不同，还是要自己测。
+买完在商家控制台记下**服务器 IP** 、**端口**和 **root 密码**，这些信息不要暴露给其他人。还有就是，有的时候你买完商家不会帮你启动，你要自己启动。就在图片右边，那里有很多按钮，如果没有启动那里会有一个「开机」。
+看图：https://re0claude.us.ci/plan2-residential-server/#购买住宅服务器
 
 ## 先测服务器 IP
 
@@ -76,59 +69,50 @@ IP 不只是一个地址，它还能看出两件事：
 
 如果 AS Type 是 `hosting`，说明分到了机房段，不用往下做了，直接找客服换机。两项都合格再开始配置；不合格就先换 IP，换完重新测。
 
-## SSH 连接服务器
+## SSH连上服务器运行脚本
 
-> 引导站小节：https://re0claude.us.ci/plan2-residential-server/#ssh-连接服务器
+> 引导站小节：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
----
-
-打开命令行（Windows 按 `Win + R`，输入 `cmd`；Mac 打开“终端”），输入下面的命令：
-
+**用 SSH 连上服务器**：
+1. 打开命令行：Windows 按 `Win + R` 输入 `cmd`；Mac 打开「终端」。
+2. 输入下面的命令，`你的服务器IP` 换成真实 IP：
 ```bash
-ssh root@你的服务器IP
+ssh -p 端口号 root@你的服务器IP
 ```
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
-如果商家后台的 SSH 端口不是 22，比如是 38221，就加小写 `-p`：
+举个例子。假设端口号是38221，IP地址是203.0.113.10：
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
-```bash
-ssh -p 38221 root@你的服务器IP
-```
+3. 问 `Are you sure...` 时输入 `yes`。
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
-第一次连接输入 `yes` 回车；出现 `password:` 时输入 root 密码，屏幕上不会显示字符，输完直接回车。看到 `root@...:~#` 就说明连上了。
+4. 出现 `password:` 时输入 root 密码（**屏幕不显示，正常**），回车。
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
+5. 开头变成 `root@...:~#` 就连上了。
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
-如果提示 `Permission denied, please try again.`，先在商家后台重置一次 root 密码，新开一个命令行窗口重试；也可以用商家后台的“控制台 / VNC”登录。
-
-## 运行一键脚本
-
-> 引导站小节：https://re0claude.us.ci/plan2-residential-server/#运行一键脚本
-
----
-
-复制下面这行命令，粘贴到终端，回车：
-
+**运行脚本**。粘贴这行命令，回车：
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Finderlzy/reality-setup/v2.0.4/setup.sh)
 ```
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
-脚本会安装 Xray 和管理面板，然后把服务器变成节点；安装过程中会问几个问题，不用管，那些问题是给方案一的用户使用的，方案二一路回车就可以了。
+这个时候它会问一些问题，不用管，那些问题是给方案一的用户使用的。本文使用的是方案二，一路回车就可以了。
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
-之后等 2～4 分钟。如果是 Debian 11，脚本会先升级系统，时间会更长；弹出紫色或蓝色配置窗口时，直接回车保持默认。
-
-### 部署成功的标志
-
-> 引导站小节：https://re0claude.us.ci/plan2-residential-server/#部署成功的标志
+等几分钟（弹出紫色/蓝色对话框就回车；Debian 11 的服务器会先自动升级到 Debian 12，要多等 5～15 分钟），看到 `节点自测 Reality：成功` 和 `节点自测 Hysteria2：成功`。
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
 看到下面两行，说明节点已经装好：
-
 ```text
 节点自测 Reality：成功
 节点自测 Hysteria2：成功
 ```
 
 请保存好：**主节点链接**以 `vless://` 开头，平时用这个，忘了可以运行 `cat /root/vless.txt` 查看；**备用节点链接**以 `hysteria2://` 开头，主节点连不上或很慢时换它，忘了就运行 `cat /root/hy2.txt`；还有安装完成时打印的**面板登录信息**。
-
-如果商家后台有防火墙或安全组，确认放行了 **TCP 443** 和 **UDP 443**。升级过系统的，最后找时间运行 `reboot`，节点会随系统自动启动。
+看图：https://re0claude.us.ci/plan2-residential-server/#ssh连上服务器运行脚本
 
 ## 打开面板（可选）
 
@@ -142,7 +126,6 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Finderlzy/reality-setup/v2.0
 ssh -L 8080:127.0.0.1:8080 root@你的服务器IP
 ```
 
-**视频 03-5：打开 3x-ui 面板（与 02-6 共用，录一次即可）**
 
 浏览器打开 `http://127.0.0.1:8080/访问路径`，用安装完成时打印的用户名和密码登录。忘了就在服务器上运行：
 
