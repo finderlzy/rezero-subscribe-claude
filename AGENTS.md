@@ -6,7 +6,6 @@
 
 | 触发 | 读 |
 | --- | --- |
-| 任何任务 | [CONTEXT.md](CONTEXT.md)：术语，命名和文案用这里的词 |
 | 判断做不做、怎么验收 | [docs/requirements.md](docs/requirements.md) |
 | 改代码、目录、内容、命令 | [docs/agents/project.md](docs/agents/project.md) |
 | 改页面或样式 | [docs/design.md](docs/design.md) |
@@ -37,8 +36,3 @@
 - 不补写历史：已有的条目只由作者改或删。
 
 **不修改 `.claude/skills/` 里的 Skill**：这类约定写在 `AGENTS.md` 里，Skill 是第三方/通用副本，保持原样。
-
-
-
-<!-- 维护说明（不进入 Claude 的上下文）：这里只放每次会话都会用、且 Claude 推不出的规则。
-多步流程、单模块规矩、能从代码查到的内容都不放；长内容放 docs/agents/project.md。 -->

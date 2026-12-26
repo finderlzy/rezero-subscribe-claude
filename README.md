@@ -65,7 +65,6 @@ Skill 跟着正文一起更新：站上版本号变了，就重新下载一份�
 
 代码用 [MIT](LICENSE)；教程正文、截图、说明图和宣传片用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)：可以转载和改编，要署名、不能商用。Claude Code 小形象、logo 里致敬番剧的 “Re:” 字样等不在授权范围内。详见 [LICENSE-CONTENT.md](LICENSE-CONTENT.md)。
 
-想一起改这份教程、提问题或者看它是怎么做出来的，看 [AGENTS.md](AGENTS.md)。
 
 ---
 
