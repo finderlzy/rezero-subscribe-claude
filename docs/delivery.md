@@ -21,7 +21,7 @@
 
 ### 上线
 
-- 待推送 `main` 后由 GitHub Pages 的 `deploy.yml` 构建发布。
+- 已推送 `main`（`96f8b37`），GitHub Pages 的 `deploy.yml` 构建发布成功：<https://github.com/finderlzy/rezero-subscribe-claude/actions/runs/51927679666>；线上 `/plan2-residential-server/` 和 `/update-log/` 已确认出现新内容。
 
 ## 2026-11-08 各章补上「常见问题」（3.4.0，v3.4）
 
