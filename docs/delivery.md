@@ -7,7 +7,7 @@
 ### 做了什么
 
 - **内容**：`node scripts/import-rewrite.mjs` 导入 `src/content/principle/plan2-residential-server.md`；正文示例 IP 换成文档示例地址 `203.0.113.10`。
-- **截图打码**：含真实服务器 IP、登录 IP、vless 节点链接、面板访问路径与用户名密码的 9 张图先打码再放 `src/assets/screenshots/`：IP 替换为文档示例地址，节点链接与面板凭据替换为占位文字。浏览器页面类截图（商家主页、购买页、订单页）逐张核对，无 IP、节点链接或密码。
+- **截图打码**：含真实服务器 IP、登录 IP、vless 节点链接、面板访问路径与用户名密码的 8 张图先打码再放 `src/assets/screenshots/`：IP 替换为文档示例地址，节点链接与面板凭据替换为占位文字。浏览器页面类截图（商家主页、购买页、订单页）逐张核对，无 IP、节点链接或密码。
 - **订阅 Skill**：`npm run skill` 重新生成；手写源 `agent-skill/source/references/agent-ssh.md` 里对小节名的引用同步到新标题。
 - **测试**：`tests/e2e/ac-04-change-route.spec.ts` 的方案二侧边栏小节列表更新为新标题。
 - **更新日志**：`src/content/update-log.yaml` 新增一条内容更新「方案二补上买服务器和 SSH 的图文步骤」。
